@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMELL</title>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.0.0/tsparticles.min.js"></script>
+    <style>
+        @keyframes zoom-in-out {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            /* Izinkan scroll vertikal */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: pink;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 40px 20px;
+            top: 35%;
+        }
+
+        .container.img-1a {
+            bottom: 100%;
+        }
+
+        .image-button {
+            position: relative;
+            left: 15%;
+            width: 160px;
+            height: 160px;
+            overflow: hidden;
+            cursor: pointer;
+            animation: zoom-in-out 3s infinite;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            margin-bottom: 50px;
+            top: 90px;
+        }
+
+        .image-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .button-text {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .scroll-image {
+            position: relative;
+            left: 50%;
+            width: 250px;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%) translateX(500%) scale(1);
+            transition: transform 1s ease-in-out;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            
+        }
+
+        .scroll-image1 {
+            position: relative;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%) translateX(500%) scale(1);
+            transition: transform 1s ease-in-out;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            bottom: 15%;
+        }
+
+        .scroll-image2 {
+            position: relative;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%) translateX(500%) scale(1);
+            transition: transform 1s ease-in-out;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            bottom: 50%;
+        }
+
+        .scroll-image3 {
+            position: relative;
+            left: 50%;
+            width: 220px;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%) translateX(500%) scale(1);
+            transition: transform 1s ease-in-out;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            bottom: 150%;
+            z-index: 9999;
+        }
+
+
+        .scrooll-vid {
+            position: relative;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%) translateX(500%) scale(1);
+            transition: transform 1s ease-in-out;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .scroll-image.show {
+            transform: translate(-50%, -50%) translateX(0) scale(1.2);
+        }
+
+        .scroll-image1.show {
+            transform: translate(-50%, -50%) translateX(0) scale(1.2);
+        }
+
+        .scroll-image2.show {
+            transform: translate(-50%, -50%) translateX(0) scale(1.2);
+        }
+
+        .scroll-image3.show {
+            transform: translate(-50%, -50%) translateX(0) scale(1.2);
+        }
+
+
+        .typewriter {
+            position: absolute;
+            top: 60%;
+            /* Diletakkan lebih tinggi dari tombol */
+            left: 12%;
+            right: 80%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #333;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 0px solid #333;
+            width: 80%;
+            animation: typewriter 5s steps(250, end) forwards, blink 1s step-end infinite;
+            text-align: left;
+            transition: opacity 0.5s ease, transform 1s ease;
+            margin: 10px;
+            max-width: 600px;
+            z-index: 5;
+        }
+
+        .typewritera-a {
+            position: absolute;
+            top: 60%;
+            /* Diletakkan lebih tinggi dari tombol */
+            left: 50%;
+            right: 20%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #333;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 0px solid #333;
+            width: 80%;
+            animation: typewriter 5s steps(250, end) forwards, blink 1s step-end infinite;
+            text-align: center;
+            transition: opacity 0.5s ease, transform 1s ease;
+            margin: 10px;
+            max-width: 600px;
+            z-index: 5;
+        }
+
+
+        .gallery-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 50px; /* Untuk menjauhkan sedikit dari atas */
+}
+
+
+        .typewriter.img-2 {
+            bottom: 20px;
+            /* Lebih dekat ke bawah */
+        }
+
+        .next-button {
+            position: relative;
+            bottom: 45%;
+            /* Jarak dari bawah */
+            left: 10%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            margin: 10px;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffd1dc;
+            cursor: pointer;
+            display: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .next-button.show {
+            display: inline-block;
+        }
+
+        .next-button1 {
+            position: relative;
+            bottom: 30%;
+            /* Jarak dari bawah */
+            left: 10%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            margin: 10px;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffd1dc;
+            cursor: pointer;
+            display: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .next-button1.show {
+            display: inline-block;
+        }
+
+        .next-button2 {
+            position: relative;
+            bottom: 20%;
+            /* Jarak dari bawah */
+            left: 10%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            margin: 10px;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffd1dc;
+            cursor: pointer;
+            display: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .next-button2.show {
+            display: inline-block;
+        }
+
+        .next-button3 {
+            position: relative;
+            bottom: 5%;
+            /* Jarak dari bawah */
+            left: 15%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            margin: 10px;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffd1dc;
+            cursor: pointer;
+            display: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .next-button3.show {
+            display: inline-block;
+        }
+
+
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #d63384;
+        }
+
+        .gallery {
+            display: flex;
+    flex-direction: column; /* Stack gambar ke bawah */
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+
+
+
+.photo {
+    width: 250px; /* Ukuran disesuaikan */
+    height: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+
+.photo img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #d63384;
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+
+        }
+
+        .message {
+    position: absolute;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+        .photo:hover .message {
+            transform: translateY(0);
+        }
+
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            /* NAIKKAN agar di atas galeri */
+        }
+
+
+        .heart {
+            position: absolute;
+            color: pink;
+            animation: fall linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .gallery.hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .gallery.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .photo:hover img {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .photo {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .message-box {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 420px;
+
+    background: rgba(255, 255, 255, 0.85);
+    padding: 18px 20px;
+    border-radius: 16px;
+
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    text-align: left;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: none;
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="falling-hearts" id="hearts"></div>
+    <div id="kartu" class="gallery hidden"></div>
+    <div class="container">
+
+        <div class="image-button" onclick="handleClick(this)">
+            <img src="1.png" alt="Fading Button">
+
+        </div>
+        <div class="button-text" id="buttonText">Pencet lovee nya..!</div>
+        <div class="scroll-image" id="img-1" style="background-image: url('foto1.jpeg');"></div>
+        <div class="scroll-image1" id="img-1a" style="background-image: url('1.gif');"></div>
+        <div class="scroll-image2" id="img-1b" style="background-image: url('2.jpeg');"></div>
+        <div class="scroll-image3" id="img-2" style="background-image: url('img-1.jpeg');"></div>
+    </div>
+
+
+
+    <div class="typewriter" id="typewriterText"></div>
+    <div class="typewritera-a" id="typewriterTexta"></div>
+    <div class="message-box" id="finalMessage"></div>
+
+    <button class="next-button" id="nextButton1" onclick="jangandulujangan(this)">LANJUTT!!</button>
+    <button class="next-button1" id="nextButton2" onclick="sek(this)">kepoinn</button>
+    <button class="next-button2" id="nextButton3" onclick="showNextImage(this)">ciiee</button>
+    
+
+
+
+
+    <!-- Tambahkan elemen audio -->
+    <audio id="backsound" src="Virgoun - Surat Cinta Untuk Starla (Official Lyric Video).mp3" preload="auto"></audio>
+
+    <script>
+
+
+
+        function handleClick(button) {
+
+
+            const textElement = document.getElementById("buttonText");
+            const newImage = document.getElementById("img-1");
+            const audio = document.getElementById("backsound");
+
+            button.style.opacity = '0';
+            button.style.transform = 'scale(0.5)';
+            textElement.style.opacity = '0';
+            textElement.style.transform = 'scale(0.5)';
+
+            setTimeout(() => {
+                button.style.display = 'none';
+                textElement.style.display = 'none';
+                newImage.classList.add('show');
+                audio.play();
+
+                setTimeout(() => {
+                    const typewriterText = document.getElementById("typewriterText");
+typewriterText.style.display = "block";
+typewriterText.style.opacity = "1";
+typewriterText.style.transform = "scale(1)";
+typewriterText.style.animation = "none"; // Reset animasi
+typewriterText.offsetHeight; // Trigger reflow
+typewriterText.textContent = "Happy Valentine ya AMELLL❤️❤️";
+typewriterText.style.animation = "typewriter 4s steps(80, end) forwards, blink 1s step-end infinite";
+
+                    setTimeout(() => {
+                        const nextButton = document.getElementById("nextButton1");
+                        nextButton.classList.add("show");
+                    }, 4000);
+                }, 1000);
+            }, 500);
+
+        }
+
+        function jangandulujangan(button) {
+            const img1 = document.getElementById("img-1");
+            const img1a = document.getElementById("img-1a");
+            const typewriterText = document.getElementById("typewriterText");
+            const nextButton = document.getElementById("nextButton1");
+
+            img1.style.display = "none";
+
+            typewriterText.style.opacity = '0';
+            typewriterText.style.transform = 'scale(0.5)';
+            nextButton.style.opacity = '0';
+            nextButton.style.transform = 'scale(0.5)';
+
+            setTimeout(() => {
+                typewriterText.style.display = "none";
+                nextButton.style.display = "none";
+
+                img1a.style.display = "block";
+                setTimeout(() => {
+                    img1a.classList.add("show");
+                }, 100);
+
+                setTimeout(() => {
+                    const typewriterText = document.getElementById("typewriterTexta");
+                    typewriterText.style.display = "block";
+                    typewriterText.style.opacity = "1";
+                    typewriterText.style.transform = "scale(1)";
+                    typewriterText.style.animation = "none"; // Reset animasi
+                    typewriterText.offsetHeight; // Trigger reflow
+                    typewriterText.textContent = "eeittsss kisss duyuuu!!";
+                    typewriterText.style.transform = "translateX(-50%)";
+                    typewriterText.style.animation = "typewriter 4s steps(80, end) forwards, blink 1s step-end infinite";
+                    typewriterText.classList.add("show");
+
+
+                    setTimeout(() => {
+                        const nextButton = document.getElementById("nextButton2");
+                        nextButton.classList.add("show");
+                    }, 3000)
+
+                }, 1000)
+
+            },);
+
+
+        }
+
+
+        function sek(button) {
+
+            const img1b = document.getElementById("img-1b");
+            const img1a = document.getElementById("img-1a");
+            const typewriterText = document.getElementById("typewriterTexta");
+            const nextButton = document.getElementById("nextButton2");
+            const nextButton1 = document.getElementById("nextButton3");
+
+            img1a.style.display = "none";
+
+            typewriterText.style.opacity = '0';
+            typewriterText.style.transform = 'scale(0.5)';
+            nextButton.style.opacity = '0';
+            nextButton.style.transform = 'scale(0.5)'
+
+            setTimeout(() => {
+                typewriterText.style.display = "none";
+                nextButton.style.display = "none";
+
+                img1b.style.display = "block";
+                setTimeout(() => {
+                    img1b.classList.add("show");
+                }, 100);
+
+                setTimeout(() => {
+                    const typewriterText = document.getElementById("typewriterTexta");
+                    typewriterText.style.display = "block";
+                    typewriterText.style.opacity = "1";
+                    typewriterText.style.transform = "scale(1)";
+                    typewriterText.style.animation = "none"; // Reset animasi
+                    typewriterText.offsetHeight; // Trigger reflow
+                    typewriterText.textContent = "makasihh yaa udahh hadirr dalam hidupkuu dann.." ;
+                    typewriterText.style.transform = "translateX(-50%)";
+                    typewriterText.style.animation = "typewriter 4s steps(80, end) forwards, blink 1s step-end infinite";
+                    typewriterText.classList.add("show");
+
+
+                    setTimeout(() => {
+                        const nextButton = document.getElementById("nextButton3");
+                        nextButton.classList.add("show");
+                    }, 3000)
+
+                }, 1000)
+
+            },);
+        }
+
+
+        function showNextImage(button) {
+
+    const img1b = document.getElementById("img-1b");
+    const typewriterText = document.getElementById("typewriterTexta");
+    const nextButton = document.getElementById("nextButton3");
+    const messageBox = document.getElementById("finalMessage");
+
+    // Sembunyikan gambar dan teks lama
+    img1b.style.display = "none";
+    typewriterText.style.display = "none";
+    nextButton.style.display = "none";
+
+    // Tampilkan box pesan
+    messageBox.style.display = "block";
+    messageBox.innerHTML = "";
+
+    const text = "Makasihh yaa udahh hadirr dalam hidupkuu dan makasihh banyak udahh bikinn akuu seneng sama kamuu. Sayang samaa amell, cinta amell xixixi >< Kadang aku ngerasa, seberapa panjang pun aku nulis, tetap nggak bakal cukup buat jelasin apa yang aku rasain ke kamu. Perasaanku ke kamu tuh lebih dari sekadar kata “sayang”, lebih dari sekadar “aku kangen”, bahkan lebih dari semua kalimat manis yang sering orang ucapin. Kamu bikin aku ngerti rasanya diperhatiin, dimengerti, dan diterima apa adanya. Kamu bikin aku ngerasa aman cuma dengan jadi diri sendiri. Dan itu hal yang nggak semua orang bisa kasih. Aku mungkin nggak selalu pandai merangkai kata, tapi setiap diamku, setiap perhatianku, setiap usahaku buat tetap ada… itu semua cara aku bilang kalau kamu penting banget buatku. Kalau ada yang lebih besar dari sekadar “aku cinta kamu”, mungkin itu yang lagi aku rasain sekarang. Terima kasih sudah jadi bagian paling indah dalam hidupku. Semoga kita tetap bareng, bukan cuma hari ini, tapi untuk waktu yang lama banget. ILOVEE YOUU MOREE AMEELLL 💗💗";
+
+    let i = 0;
+
+    function typingEffect() {
+        if (i < text.length) {
+            messageBox.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typingEffect, 25);
+        } else {
+            setTimeout(() => {
+                document.getElementById("nextGaleri").classList.add("show");
+            }, 800);
+        }
+    }
+
+    typingEffect();
+}
+
+
+        const heartContainer = document.getElementById("hearts");
+
+
+
+
+        let kartu = document.getElementById("kartu");
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+            heart.style.fontSize = 14 + Math.random() * 20 + "px";
+            heartContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+
+
+
+ 
+     
+        setInterval(createHeart, 300);
+ 
+    </script>
+
+</body>
+
+</html>
